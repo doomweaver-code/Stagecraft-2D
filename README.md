@@ -4,6 +4,15 @@ Build point-and-click adventures with a browser-based editor and an HTML5 Canvas
 engine. Arrange rooms and hotspots, connect dialogue and puzzles, then play the
 result in Studio or export a game that runs in a browser.
 
+## Play without building
+
+For the original **Neon Rain**, [download the playable ZIP](https://github.com/doomweaver-code/Stagecraft-2D/releases/download/neon-rain-build-20/Neon-Rain-Play.zip).
+Extract it and open `Neon-Rain.html`. Click once to enable audio and again to start.
+
+[Download the three-game Play Pack](https://github.com/doomweaver-code/Stagecraft-2D/releases/download/play-pack-1/Stagecraft-2D-Play.zip), extract the ZIP and open
+`index.html`. Pick a game and use the browser's Back button to return.
+The pack uses the current engine for all three examples.
+
 ## Try Studio
 
 1. Download and extract the repository or clone it. Open [studio/index.html](studio/index.html)
@@ -14,6 +23,24 @@ result in Studio or export a game that runs in a browser.
    mystery, save your work first and choose **Sample: harbour** under **Game settings**.
 
 Open only projects you trust. Playtesting runs generated JavaScript in the browser.
+
+## Editor guide and 2D sprites
+
+Open the [Studio editor guide](studio/guide.html) from your downloaded copy or
+choose **Game → Editor guide** in Studio. It walks through editing a room,
+importing a sprite sheet, testing animation, and exporting a game.
+
+Try **Cast → Traveller → Open state machine → idle** in First Light. Upload
+[`rat.webp`](games/neon-rain/assets/sprites/rat.webp) under **Sprite sheet**.
+Set the frame size to 80 × 98, columns to 12, frame count to 96, playback to
+**Ping-pong**, speed to 12 fps, and anchors to (40, 97). The guide includes an
+interactive frame viewer. For the scripted game, see the
+[Neon Rain mapping guide](games/neon-rain/guide.html).
+
+Studio accepts existing artwork. If available, the optional Codex `imagegen`
+skill can help create character art, and Blender can render poses from a
+rigged model. Check frame spacing and foot alignment before import. Neither
+tool is required to run Studio.
 
 ## Explore Neon Rain
 
@@ -33,6 +60,9 @@ to export a remix without changing the shipped game.
 
 Run these commands in PowerShell 7 from the repository root. The web build
 works without Node.js, Electron, or a separate game installation.
+
+To prepare all three examples for testers, run `.\build-play.ps1`. Share
+`dist/Stagecraft-2D-Play.zip`. Only the person preparing the ZIP needs PowerShell.
 
 | Game | Command | Open locally |
 | --- | --- | --- |

@@ -56,6 +56,8 @@ const Views={
       m,{tag:'meta.',node:null,onChange:()=>App.touch(true)});
     const stat=(i,l,c,b)=>h('a',{class:'stat',onclick:()=>App.nav({board:b})},h('b',{},c),h('span',{},i+' '+l));
     el.append(h('div',{class:'page'},h('h2',{},'🎮 Game settings'),
+      h('div',{class:'btnrow'},h('a',{class:'btn',href:'guide.html',target:'_blank',rel:'noopener'},'Editor guide'),
+        h('a',{class:'btn',href:'guide.html#sprites',target:'_blank',rel:'noopener'},'Sprite sheet tutorial')),
       h('div',{class:'card'},h('h3',{},'Neon Rain · Full example'),
         h('p',{},'Explore four rooms, edit hotspots and inspect the original JavaScript. Save your current work before switching.'),
         h('div',{class:'btnrow'},h('button',{class:'btn primary',onclick:openNeonRain},'Open Neon Rain'),

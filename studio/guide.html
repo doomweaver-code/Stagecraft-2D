@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor guide · Stagecraft Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d121c;color:#dae4f4;font:17px/1.6 system-ui,sans-serif}
+main{width:min(980px,91%);margin:3rem auto 5rem}nav{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+h1,h2,h3{color:#fff;line-height:1.15;letter-spacing:-.03em}h1{font-size:clamp(2.4rem,7vw,4.7rem);margin:.4em 0}
+h2{font-size:clamp(1.7rem,4vw,2.2rem)}p,li{max-width:76ch}li+li{margin-top:.55rem}
+section{margin-top:2.5rem;padding-top:.7rem;border-top:1px solid #33425a}a,code,output{color:#78e6df}strong{color:white}
+code{overflow-wrap:anywhere}button,.open{background:#83ede4;color:#101826;border:none;border-radius:6px;padding:.55rem .95rem;font:600 1rem system-ui;cursor:pointer;text-decoration:none}
+.demo{display:grid;grid-template-columns: minmax(220px,2fr) 3fr;gap:1.6rem;align-items:center;background:#182233;border:1px solid #35445c;border-radius:12px;padding:1.3rem}
+canvas{display:block;width:100%;max-width:320px;margin:auto;background:#0e1726;border-radius:8px}
+input{display:block;width:100%;accent-color:#7eece0;margin:1.2rem 0}output{font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{text-align:left;padding:.4rem;border-bottom:1px solid #35445c}th{font-weight:500;color:#afbdd4}
+@media(max-width:650px){.demo{grid-template-columns:1fr}main{margin-top:1.5rem}}
+</style>
+<main>
+<nav><a class="open" href="index.html">Open Studio</a><a href="#sprites">Sprites</a><a href="#test">Playtest</a><a href="#export">Export</a><a href="../games/neon-rain/guide.html">Neon Rain guide</a></nav>
+<h1>Stagecraft Studio</h1>
+<p>Build a small scene, animate its player and test the result. The example uses a sprite sheet included in your download. You can follow along offline.</p>
+<section><h2>1. Set up a room</h2>
+<ol>
+<li>Save any work you want to keep. Under <strong>Game</strong>, choose <strong>New project</strong> and give it a unique name. This gives you a copy of the one-room starter with its own save slots.</li>
+<li>In <strong>World</strong>, double-click <strong>Waiting room</strong>. Choose a background in the inspector or keep the placeholder. The default scene is 960 × 480 pixels.</li>
+<li>Choose <strong>+ Prop</strong> and drag a rectangle. Name it “Timetable”. Under <strong>Verb responses → Look</strong>, add a response such as “The last train left at midnight.”</li>
+<li>For another room, return to <strong>World</strong>, add a scene and drag from the first card’s exit port to the destination. Place the new door over the exit in the scene editor. Add a return door if players should be able to come back.</li>
+</ol></section>
+<section id="sprites"><h2>2. Animate the player</h2>
+<p>Under <strong>Cast</strong>, double-click <strong>Traveller</strong>. Studio creates an animation graph. Select <strong>idle</strong>, then use <strong>Sprite sheet → upload…</strong> to pick <a href="../games/neon-rain/assets/sprites/rat.webp">games/neon-rain/assets/sprites/rat.webp</a>. Enter these settings under <strong>Frames</strong>.</p>
+<div class="demo">
+<div><canvas id="cell" width="320" height="360" aria-label="Rat sprite with a red foot anchor and a dashed cell boundary"></canvas>
+<label for="frame">Frame <output id="number">1 / 96</output></label><input id="frame" type="range" min="1" max="96" value="1">
+<button id="play" type="button">Play animation</button></div>
+<div><h3>Rat · idle study</h3>
+<table><tr><th>Frame width × height</th><td>80 × 98 px</td></tr>
+<tr><th>Columns</th><td>12</td></tr><tr><th>Frame count</th><td>96</td></tr>
+<tr><th>Frames / second</th><td>12</td></tr><tr><th>Playback</th><td>Ping-pong</td></tr>
+<tr><th>Anchor x, y</th><td>40, 97</td></tr></table>
+<p>Drag the slider from frame 12 to 13 to see the first row change. The red cross is the point that stays on the floor. The sheet has eight rows of twelve frames.</p></div>
+</div>
+<p>This exercise changes the standing pose only. Add a separate walking cycle to <strong>walk</strong>. Under <strong>Plays automatically when</strong>, keep the starter’s sideways movement settings. Use <strong>walk_up</strong> and <strong>walk_down</strong> for depth movement. Leave the starting connection from <strong>Entry</strong> to <strong>idle</strong> in place.</p>
+<h3>Prepare your own artwork</h3>
+<p>Use transparent PNG or WebP. Keep each pose in the same size cell, arranged left to right and then down. Use one sheet per state. For a left-facing sheet, select <strong>Sprite faces left</strong>. Keep padding around the tallest and widest poses.</p>
+<p>Divide image width by columns and height by rows to get cell size. Set the frame count to the actual number of poses, excluding empty cells at the end. Use <strong>Guess frames from image</strong> as a starting point and check the preview. For a multi-row sheet enter the cell size first.</p>
+<p>For a scripted example, see <a href="../games/neon-rain/guide.html">Neon Rain</a>. Jack’s animation uses custom JavaScript. The exercise above uses the starter’s animation graph.</p></section>
+<section id="test"><h2>3. Test the scene</h2>
+<p>Press <strong>Play</strong>, click inside the game and right-click the timetable. Check that the line appears. Walk across the room, stop and check the idle pose. Use <strong>Problems</strong> to find missing links or invalid references.</p>
+<p>In a Studio animation project, press <strong>F4</strong> inside the game to inspect states. Pause with <strong>/</strong> and step with <strong>,</strong> or <strong>.</strong> Check the feet against the red cross. If part of the next pose appears, check the frame size and columns. If the character disappears at the end, check the frame count. Close the debugger with F4.</p></section>
+<section id="export"><h2>4. Save and share</h2>
+<p><strong>Save</strong> downloads a .pcproj.json file you can reopen with <strong>Open</strong>. Keep this editable copy. Only open projects you trust because playtesting runs JavaScript.</p>
+<p><strong>Export</strong> writes the project and game files. Choose the repository’s games folder or extract the downloaded ZIP there. In PowerShell, replace mygame with the exported folder name and run <code>.\build.ps1 -Game mygame -InlineAll</code> from the repository root.</p>
+<p>Open <code>dist/mygame.html</code> offline to check the build. Send that HTML and the <a href="../LICENSE.md">license</a> together. Your testers need only a browser.</p>
+</section>
+</main>
+<script>
+const sheet=new Image(),ctx=document.getElementById('cell').getContext('2d');
+const slider=document.getElementById('frame'),number=document.getElementById('number'),button=document.getElementById('play');
+let timer=null,dir=1;
+function draw(){
+  const i=Number(slider.value)-1;
+  number.textContent=(i+1)+' / 96';
+  ctx.clearRect(0,0,320,360);
+  ctx.drawImage(sheet,(i%12)*80,Math.floor(i/12)*98,80,98,40,30,240,294);
+  ctx.strokeStyle='#78e6df';ctx.setLineDash([5,4]);ctx.strokeRect(40,30,240,294);ctx.setLineDash([]);
+  ctx.strokeStyle='#ff6969';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(148,321);ctx.lineTo(172,321);ctx.moveTo(160,309);ctx.lineTo(160,333);ctx.stroke();
+}
+function pause(){clearInterval(timer);timer=null;button.textContent='Play animation'}
+button.disabled=slider.disabled=true;
+sheet.onload=()=>{button.disabled=slider.disabled=false;draw()};
+sheet.onerror=()=>{number.textContent='Missing rat.webp. Extract the full repository.'};
+sheet.src='../games/neon-rain/assets/sprites/rat.webp';
+slider.oninput=()=>{pause();draw()};
+button.onclick=()=>{
+  if(timer)return pause();
+  button.textContent='Pause';
+  timer=setInterval(()=>{
+    if(slider.value==='96')dir=-1;
+    if(slider.value==='1')dir=1;
+    slider.value=Number(slider.value)+dir;draw();
+  },1000/12);
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+</script>
+</html>

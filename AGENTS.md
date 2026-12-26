@@ -9,12 +9,14 @@ three example games, and an optional Electron launcher. Keep shared behavior in
 | Path | Where to work |
 | --- | --- |
 | `README.md`, `CONTRIBUTING.md` | Getting started, project boundaries, and contribution checks |
+| `studio/guide.html` | Editor walkthrough, interactive sprite reference, and export checklist |
 | `ROADMAP.md` | Proposed milestones and acceptance criteria. Mark items complete only after verification |
 | `LICENSE.md` | MIT terms and copyright notice to retain in distributions |
 | `.github/workflows/checks.yml`, `tests/check-builds.cjs` | GitHub Actions and built HTML checks |
 | `GAME-CONTRACT.md` | Required globals, game hooks, controls, and scene formats |
 | `ENGINE-HANDOVER.md` | Historical design notes. Some paths refer to the Ashworth Estate workspace |
 | `build.ps1` | Web build, script order, asset handling, and output paths |
+| `build-play.ps1`, `play/index.html` | Build and package the browser launcher and three offline games. Share only the generated play ZIP |
 | `games/the-ledger/game.json` | Sample title and ordered script list |
 | `games/the-ledger/content.js` | Generated legacy export. Studio's harbour sample is defined in `studio/js/sample.js`. Check the folder and save ID before replacing the export |
 | `games/starter/` | First Light. Edit `starter.pcproj.json` in Studio and export `game.json` and `content.js` together |
@@ -42,6 +44,26 @@ three example games, and an optional Electron launcher. Keep shared behavior in
 | `wrapper/main.js`, `wrapper/package.json` | Electron window, shortcuts, and launcher metadata |
 | `build-steam.ps1` | Windows and Linux packaging. Regenerates the staged app manifest |
 | `dist/`, `.electron-cache/` | Ignored build output and downloaded Electron archives. Make changes in source |
+
+## Sprite work
+
+- Start with [the editor guide](studio/guide.html) for board-driven characters.
+  For scripted Neon Rain characters, read [the mapping guide](games/neon-rain/guide.html)
+  and inspect `assets.js`, `characters.js`, and `scenes.js` in that game.
+- Prefer supplied character references. When available, use `imagegen` for
+  original character art or transparent poses. For a rigged Blender model,
+  keep the camera, scale, lighting and ground plane fixed across renders.
+  These tools are optional. Check the installed skill descriptions before use.
+- `skill-creator` is for authoring a reusable skill if requested.
+  `work-pets:create-pet` targets ChatGPT pets and `ashworth-design-evolution`
+  covers gameplay design reviews. Neither is required for Stagecraft sprites.
+- Keep each animation in a regular grid of equal transparent cells. Record
+  frame size, columns, valid count, fps, playback, facing and foot anchor.
+  Check for clipped limbs, stray backgrounds, padding frames and foot drift.
+- Verify state fields in `studio/js/model.js`, preview in `studio/js/forms.js`,
+  and playback in `studio/js/export.js`. Test idle and movement in Play and
+  in an exported build. Use F4 for Studio state machines. Preserve the example
+  originals and save experiments under a separate project ID.
 
 ## Runtime conventions
 
