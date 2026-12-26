@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stagecraft Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="editor.css">
+<script>window.__errs=[];addEventListener('error',e=>{__errs.push(e.message+' @'+(e.filename||'').split('/').pop()+':'+e.lineno);window.toastMsg&&toastMsg('⚠ '+e.message,5000)});addEventListener('unhandledrejection',e=>__errs.push('promise: '+(e.reason&&e.reason.message||e.reason)))</script>
+</head>
+<body>
+<header id="top">
+  <button id="bside" class="mini ltoggle" title="Toggle left sidebar ([)">◀</button>
+  <div class="brand">🎬 <b>Stagecraft Studio</b></div>
+  <input id="ptitle" class="ptitle" title="Game title" spellcheck="false">
+  <nav id="tabs"></nav>
+  <div class="tools">
+    <button id="undo" class="btn" title="Undo (Ctrl+Z)">↶</button>
+    <button id="redo" class="btn" title="Redo (Ctrl+Y)">↷</button>
+    <button id="bopen" class="btn" title="Open a .pcproj.json file">Open</button>
+    <button id="bsave" class="btn" title="Download project (Ctrl+S)">Save</button>
+    <button id="bexport" class="btn" title="Export a game folder for build.ps1">Export</button>
+
+    <button id="bplay" class="btn primary" title="Playtest">▶ Play</button>
+    <span id="saved" class="muted">saved</span>
+    <button id="btop" class="mini ltoggle" title="Collapse / compact top bar (H)">▴</button>
+    <button id="binsp" class="mini ltoggle" title="Toggle right inspector (])">▶</button>
+  </div>
+</header>
+<div id="top-pill" class="top-pill"></div>
+<main id="main">
+  <aside id="side"></aside>
+  <section id="center">
+    <button id="side-open" class="side-tab left" title="Expand left menu ([)">▶ Scenes / Menu</button>
+    <button id="insp-open" class="side-tab right" title="Expand right inspector (])">◀ Inspector</button>
+    <div id="board" class="board"></div>
+    <div id="scene" class="sceneed"></div>
+    <div id="view" class="view"></div>
+  </section>
+  <aside id="insp"></aside>
+</main>
+<datalist id="dl-flags"></datalist>
+<script src="js/util.js"></script>
+<script src="../engine/case.js"></script>
+<script src="../engine/det.js"></script>
+<script src="../engine/rel.js"></script>
+<script src="../engine/chase.js"></script>
+<script src="../engine/cine.js"></script>
+ <script src="../engine/act.js"></script>
+ <script src="../engine/ded.js"></script>
+<script src="js/model.js"></script>
+<script src="js/scan.js"></script>
+<script src="js/forms.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/export.js"></script>
+<script src="js/validate.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/sample.js"></script>
+
+
+
+<script src="js/starter.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

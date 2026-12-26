@@ -1,0 +1,10 @@
+dist/
+.electron-cache/
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+/games/ashworth/
+/games/neon-rain/

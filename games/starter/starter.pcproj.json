@@ -1,0 +1,231 @@
+{
+  "format": "pcstudio",
+  "version": 1,
+  "meta": {
+    "id": "starter",
+    "title": "First Light",
+    "titleSv": "",
+    "city": "",
+    "startScene": "n8u2zi1z5m6",
+    "startX": 480,
+    "startY": "",
+    "opening": "",
+    "endText": "THE END",
+    "playerSpeed": 1,
+    "keys": {
+      "en": {},
+      "sv": {}
+    },
+    "clock": {
+      "on": false,
+      "start": "18:00",
+      "end": "24:00",
+      "rate": 0.5,
+      "travel": 2,
+      "acts": []
+    },
+    "case": {
+      "on": false,
+      "pick": "random",
+      "seed": "",
+      "suspects": [],
+      "victims": [],
+      "places": [],
+      "rooms": [],
+      "motives": [],
+      "means": [],
+      "stories": [],
+      "more": {
+        "on": false,
+        "after": 30,
+        "every": 60,
+        "max": 1,
+        "targets": []
+      },
+      "chase": {
+        "on": false,
+        "hunter": "",
+        "cause": "stab",
+        "spd": 1.2,
+        "reach": 34,
+        "hide": 8,
+        "bash": 12
+      }
+    },
+    "cine": {
+      "dlg": false
+    },
+    "act": {
+      "on": false,
+      "lamp": 120
+    },
+    "ded": {
+      "on": false,
+      "tries": 2,
+      "body": true,
+      "proof": false,
+      "win": "",
+      "wrong": "",
+      "escape": ""
+    }
+  },
+  "assets": {},
+  "flags": {},
+  "strings": {},
+  "sheets": [
+    {
+      "id": "s8u2zi9lnu0",
+      "board": "world",
+      "name": "World map",
+      "owner": null,
+      "view": {
+        "x": 80,
+        "y": 60,
+        "z": 1
+      },
+      "nodes": [
+        {
+          "id": "n8u2zi1z5m6",
+          "kind": "scene",
+          "x": 80,
+          "y": 90,
+          "data": {
+            "name": "Waiting room",
+            "key": "waiting",
+            "nameSv": "",
+            "bg": "",
+            "color": "#243748",
+            "fy": 440,
+            "minX": 40,
+            "maxX": 920,
+            "psc": 1,
+            "tint": "",
+            "dark": 1,
+            "refl": 0,
+            "rain": false,
+            "lights": [],
+            "hotspots": [],
+            "notes": "",
+            "world": [
+              960,
+              480
+            ],
+            "cam": {
+              "type": "",
+              "z": 1,
+              "follow": true,
+              "intro": "none",
+              "dur": 3,
+              "caption": true
+            },
+            "persp": false,
+            "depth": [
+              240,
+              0.6,
+              480,
+              1
+            ],
+            "walk": [],
+            "links": [],
+            "locks": {}
+          }
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "s8u2zi1ung1",
+      "board": "cast",
+      "name": "Cast",
+      "owner": null,
+      "view": {
+        "x": 80,
+        "y": 60,
+        "z": 1
+      },
+      "nodes": [
+        {
+          "id": "n8u2zi1joq5",
+          "kind": "character",
+          "x": 80,
+          "y": 90,
+          "data": {
+            "name": "Traveller",
+            "key": "traveller",
+            "isPlayer": true,
+            "color": "#ffca77",
+            "role": "",
+            "age": "",
+            "portrait": "",
+            "clip": "",
+            "height": 155,
+            "gender": "",
+            "traits": [],
+            "perks": [],
+            "toM": "neutral",
+            "toF": "neutral",
+            "likes": [],
+            "dislikes": [],
+            "backstory": "",
+            "goals": "",
+            "fears": "",
+            "secret": "",
+            "secrets": [],
+            "voice": "",
+            "notes": "",
+            "agenda": {
+              "on": false,
+              "scene": "",
+              "x": 480,
+              "y": "",
+              "face": "-1",
+              "look": "",
+              "conv": "",
+              "steps": []
+            }
+          }
+        }
+      ],
+      "edges": []
+    },
+    {
+      "id": "s8u2zid30d2",
+      "board": "items",
+      "name": "Items",
+      "owner": null,
+      "view": {
+        "x": 80,
+        "y": 60,
+        "z": 1
+      },
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "id": "s8u2zidv163",
+      "board": "quests",
+      "name": "Main quest line",
+      "owner": null,
+      "view": {
+        "x": 80,
+        "y": 60,
+        "z": 1
+      },
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "id": "s8u2zi82dc4",
+      "board": "story",
+      "name": "Story outline",
+      "owner": null,
+      "view": {
+        "x": 80,
+        "y": 60,
+        "z": 1
+      },
+      "nodes": [],
+      "edges": []
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+# Stagecraft 2D
+
+Build point-and-click adventures with a browser-based editor and an HTML5 Canvas
+engine. Arrange rooms and hotspots, connect dialogue and puzzles, then play the
+result in Studio or export a game that runs in a browser.
+
+## Try Studio
+
+1. Download and extract the repository or clone it. Open [studio/index.html](studio/index.html)
+   from your local copy in a desktop browser. No npm install is required.
+2. On the first visit, double-click the waiting room in **First Light** to edit it.
+   Press **Play** to try the scene. Studio can restore a previous session on later visits.
+3. Save a `.pcproj.json` file to keep an editable copy. To explore a complete
+   mystery, save your work first and choose **Sample: harbour** under **Game settings**.
+
+Open only projects you trust. Playtesting runs generated JavaScript in the browser.
+
+## Build the examples
+
+Run these commands in PowerShell 7 from the repository root. The web build
+works without Node.js, Electron, or a separate game installation.
+
+| Game | Command | Open locally |
+| --- | --- | --- |
+| The Ledger, a four-scene mystery | `.\build.ps1` | `dist/the-ledger.html` |
+| First Light, a single room and player | `.\build.ps1 -Game starter` | `dist/starter.html` |
+
+You can also open [the starter project](games/starter/starter.pcproj.json)
+in Studio. Use **New project** to give your own game a separate ID and save slots.
+
+## Export your own game
+
+Choose **Export** and select the repository's `games` directory. If Studio
+downloads a ZIP, extract it under `games`. Check that the exported folder
+contains `game.json`, `content.js`, and the editable project file.
+Use the actual folder name in place of `mygame` below.
+
+```powershell
+.\build.ps1 -Game mygame
+```
+
+Open `dist/mygame.html`. When the assets exceed 50 MB, keep
+`games/mygame/assets/` alongside the `dist/` directory in the same relative
+layout. Add `-InlineAll` to embed the assets in one HTML file.
+
+To keep your work in a separate project, put the game under
+`../MyProject/games/mygame/` and run the following from Stagecraft.
+
+```powershell
+.\build.ps1 -Game mygame -ProjectRoot '..\MyProject' -OutputName preview
+```
+
+This writes `../MyProject/dist/preview.html`. Save edits in the project file
+before exporting again. Export replaces the generated scripts and manifest.
+
+## Development
+
+See the [development roadmap](ROADMAP.md) for the public web preview,
+editor reliability, reusable mystery systems, and desktop release plans.
+
+- [Studio](studio/) contains the editor and exporter. [Engine](engine/) contains
+  rendering, movement, dialogue, inventory, saves, and optional mystery systems.
+- [Game contract](GAME-CONTRACT.md) describes the JavaScript hooks for custom games.
+  [Project map](AGENTS.md) lists the files behind each feature.
+- [Contributing](CONTRIBUTING.md) covers local checks and pull requests.
+
+The optional [Electron packager](build-steam.ps1) targets Windows and Linux x64
+and uses PowerShell 7.3+ and GitHub CLI. It stages the HTML and launcher only.
+Test desktop builds separately before distribution. The Linux launch script
+currently disables Chromium sandboxing. Use the web build for the examples.
+
+## License
+
+Stagecraft 2D, Studio, and the bundled examples are free to use under the
+[MIT License](LICENSE.md). You can modify the engine and sell games made with it.
+Include the copyright and license notices when distributing copies or
+substantial portions of Stagecraft, including games that embed the engine.
