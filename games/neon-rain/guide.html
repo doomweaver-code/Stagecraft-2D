@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Neon Rain maps to Stagecraft Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0f18;color:#dfeafa;font:17px/1.65 system-ui,sans-serif}
+main{width:min(1080px,91%);margin:4rem auto}h1,h2{line-height:1.12;letter-spacing:-.035em;color:white}
+h1{font-size:clamp(3rem,8vw,6rem);margin:.1em 0}h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:1.6em 0 .45em}
+p,li{max-width:76ch}b,a,code{color:#74e9ee}code{overflow-wrap:anywhere}strong{color:white}
+small{color:#f6a4de;letter-spacing:.14em;font-weight:700}img{width:100%;display:block;border-radius:10px;border:1px solid #38435d}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin:2em 0}nav a{padding:.6em 1em;text-decoration:none;background:#172b3b;border-radius:7px}
+nav a:first-child{color:#09222c;background:#74e9ee;font-weight:700}section{border-top:1px solid #354057;margin-top:3em}
+a:hover{text-decoration:underline}details{border-left:3px solid #f6a4de;padding-left:1em;margin:1.5em 0}summary{cursor:pointer}
+</style>
+<main>
+<small>STAGECRAFT STUDIO &nbsp; / &nbsp; WORKED EXAMPLE</small>
+<h1>Neon Rain</h1>
+<p>Follow a blinking terminal from a painted room to a working puzzle. Then change one line in Jack’s apartment and play your own version.</p>
+<nav><a href="../../studio/index.html">Open Studio</a><a href="#edit">Try an edit</a><a href="#code">Trace the script</a><a href="#export">Export a copy</a></nav>
+<p>Save your current project first. In Studio, choose <strong>Game → Open Neon Rain</strong>. Confirm to load a fresh copy. Choose <strong>Play</strong> to see the title. Click once to enable audio and again to start Jack’s case.</p>
+<h2>01 &nbsp; Read the World board</h2>
+<p>Each card represents one entry in <a href="scenes.js">scenes.js</a>. The dotted paths show six exits. The street connects the apartment, the Mech Lotus and the Helix lab. An exit can appear on the map even when a puzzle keeps it locked.</p>
+<a href="../../docs/neon-rain/world.png"><img alt="Four World cards with the street linking the apartment, bar and lab" src="../../docs/neon-rain/world.png"></a>
+<p>The 29 hotspots are split across Apartment (9), Street (9), Mech Lotus (5) and Helix Lab (6). Double-click any card to enter its scene editor. Click a screenshot here for a larger view.</p>
+<section id="edit"><h2>02 &nbsp; Change a line without coding</h2>
+<ol><li>Double-click <strong>Apartment</strong>. Select the blue <strong>window</strong> rectangle on the left.</li>
+<li>In the right inspector, expand <strong>Verb responses → Look</strong>. Replace the line with “The rain has washed the street signs clean.”</li>
+<li>Choose <strong>Play</strong>. Start the case, click through the opening lines, then right-click the window. Jack should say your new line in English.</li></ol>
+<p>Now select the <strong>terminal</strong> on the desk, shown below. The rectangle starts at (612, 215), measures 100 × 90 and sends Jack to x = 650. Moving the rectangle changes where the player clicks. The painted monitor stays put.</p>
+<a href="../../docs/neon-rain/terminal.png"><img loading="lazy" alt="The apartment with nine labelled hotspots and the terminal selected" src="../../docs/neon-rain/terminal.png"></a></section>
+<section id="code"><h2>03 &nbsp; Follow the terminal into the code</h2>
+<p>Choose <strong>View original handler · scenes.js</strong> above the inspector. Studio highlights the terminal entry in the script. Its Use field looks empty on the board because a JavaScript function handles the action.</p>
+<a href="../../docs/neon-rain/script.png"><img loading="lazy" alt="Studio highlighting the terminal entry in the editable scenes.js script" src="../../docs/neon-rain/script.png"></a>
+<details><summary>Opening puzzle walkthrough</summary>
+<p><b>Use terminal</b> → the last message sets <code>S.f.gotCase</code>. The photo becomes visible until Jack takes it. Taking the coat sets <code>S.f.coat</code> and gives him a credchip. The door checks both the message and the coat before calling <code>go('street',70)</code>.</p>
+<p>Open <strong>Items</strong> and select the credchip to see where it comes from and where it can be used. The <strong>Flags</strong> board lists the original script’s flag references. These indexes describe the shipped scripts and do not refresh during source edits.</p></details>
+<p><b>Visual edits</b> cover existing hotspot rectangles, walk-to X, plain verb responses, floor bounds, base backgrounds, item names and descriptions, and speaker names and colours. Board values override matching script values.</p>
+<p><b>Script edits</b> control conditional events, item exchanges, exits, dialogue, animation and sound. Use <strong>Game → Original scripts</strong>. Keep engine IDs and the order of the original hotspot definitions stable. Adding new scene cards or changing door links alone does not rewrite the game’s custom logic. A new visual Use response replaces the existing Use function.</p>
+<p>For a board-only project, start with First Light. For the mapping code, read <a href="make-example.cjs">the example generator</a> and <a href="../../studio/js/neon-rain.js">the Studio compiler</a>.</p></section>
+<section id="export"><h2>04 &nbsp; Play and share your version</h2>
+<a href="../../docs/neon-rain/play.png"><img loading="lazy" alt="Neon Rain running in the Studio playtest frame" src="../../docs/neon-rain/play.png"></a>
+<p>Use <strong>Save</strong> to download your editable project, including its art and scripts. Reopen it with <strong>Open</strong>. Only load scripts you trust.</p>
+<p>Choose <strong>Export</strong> and select the repository’s <code>games</code> folder, or unzip the export there. Run <code>.\build.ps1 -Game neon_rain_remix</code> from the repository root in PowerShell. Open <code>dist/neon_rain_remix.html</code>. This version has separate save slots from the original game.</p>
+<p>To rebuild the original example use <code>.\build.ps1 -Game neon-rain</code>. When sharing the game, include the <a href="../../LICENSE.md">MIT license</a>.</p></section>
+</main></html>

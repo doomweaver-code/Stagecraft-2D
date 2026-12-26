@@ -76,6 +76,7 @@ function compileProject(mode){
     return`()=>{${s}}`};
 
   // ---- scenes / hotspots ----
+  if(P.neonRain)return compileNeonRain({asset,resp,files,warn,mode});
   const actLocks=[],actors={},scOut=[],agentChars=new Set(chars.filter(c=>c.data.agenda&&c.data.agenda.on&&sk(c.data.agenda.scene)).map(c=>c.id));
   for(const sc of scenes){const d=sc.data,key=sk(sc.id),keys=hsKeys(sc),hs=[],two=is2DScene(d);actors[key]=[];
     // Where agents leave/arrive: the walk point of the first door leading to each neighbouring scene.

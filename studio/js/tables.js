@@ -56,6 +56,11 @@ const Views={
       m,{tag:'meta.',node:null,onChange:()=>App.touch(true)});
     const stat=(i,l,c,b)=>h('a',{class:'stat',onclick:()=>App.nav({board:b})},h('b',{},c),h('span',{},i+' '+l));
     el.append(h('div',{class:'page'},h('h2',{},'🎮 Game settings'),
+      h('div',{class:'card'},h('h3',{},'Neon Rain · Full example'),
+        h('p',{},'Explore four rooms, edit hotspots and inspect the original JavaScript. Save your current work before switching.'),
+        h('div',{class:'btnrow'},h('button',{class:'btn primary',onclick:openNeonRain},'Open Neon Rain'),
+          h('a',{class:'btn',href:'../games/neon-rain/guide.html',target:'_blank',rel:'noopener'},'Mapping guide')),
+        P.neonRain?neonScriptPanel():null),
       h('div',{class:'stats'},stat('🖼️','scenes',ns,'world'),stat('🧑','characters',Q.all('character').length,'cast'),stat('💬','conversations',Q.convs().length,'dialogue'),
         stat('📜','quests',Q.all('quest').length,'quests'),stat('🎒','items',Q.all('item').length,'items'),stat('🚩','flags',Object.keys(scanProject().flags).length,'flags')),
       h('div',{class:'cols'},h('div',{class:'card'},f),
@@ -193,7 +198,7 @@ const Views={
       h('div',{class:'stools'},h('button',{class:'btn primary',onclick:()=>run(false)},'▶ Run with title screen'),h('button',{class:'btn',onclick:()=>run(true)},'⏩ Run from'),sel,
         h('span',{class:'muted'},'Runs the real engine from ../engine. Esc = in-game menu, F2 = language.')),
       h('div',{class:'playbody'},h('div',{class:'pframe'},frame),dbg)));
-    if(App.autoRun){App.autoRun=false;run(true)}},
+    if(App.autoRun){App.autoRun=false;run(!P.neonRain)}},
   renderDbg(dbg,m,frame){const ex=js=>frame.contentWindow.postMessage({cmd:'eval',js},'*');
     const sig=JSON.stringify(m),ae=document.activeElement;if(dbg._sig===sig||dbg.contains(ae)&&/INPUT|SELECT/.test(ae.tagName))return;dbg._sig=sig;
     const qs=Q.all('quest').map(q=>[q,m.f['q_'+Q.key(q)]||0]);

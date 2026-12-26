@@ -1,7 +1,7 @@
 # Stagecraft 2D
 
 This repository contains Stagecraft Studio, a reusable HTML5 Canvas adventure engine,
-two example games, and an optional Electron launcher. Keep shared behavior in
+three example games, and an optional Electron launcher. Keep shared behavior in
 `engine/` and game-specific scenes, puzzles, and artwork in the game project.
 
 ## Project map
@@ -18,6 +18,9 @@ two example games, and an optional Electron launcher. Keep shared behavior in
 | `games/the-ledger/game.json` | Sample title and ordered script list |
 | `games/the-ledger/content.js` | Generated legacy export. Studio's harbour sample is defined in `studio/js/sample.js`. Check the folder and save ID before replacing the export |
 | `games/starter/` | First Light. Edit `starter.pcproj.json` in Studio and export `game.json` and `content.js` together |
+| `games/neon-rain/` | Complete MIT example. Edit the original scripts and assets, then run `node games/neon-rain/make-example.cjs` to refresh `example.js` |
+| `studio/js/neon-rain.js` | Scripted project loader, inspector source links and compiler for the separate `neon_rain_remix` export |
+| `games/neon-rain/guide.html`, `docs/neon-rain/` | Illustrated tutorial and screenshots |
 | `studio/index.html`, `studio/editor.css` | Editor layout, styles, and script loading order |
 | `studio/js/app.js`, `util.js`, `model.js` | Editor lifecycle, save/open, helpers, project schema, and history |
 | `studio/js/graph.js`, `forms.js`, `scene.js`, `tables.js` | Boards, inspectors, scene editing, tables, and playtest controls |
@@ -71,6 +74,9 @@ Run PowerShell from the repository root. The web build needs no npm install.
 node studio/export-checks.cjs
 .\build.ps1
 .\build.ps1 -Game starter
+.\build.ps1 -Game neon-rain
+node games/neon-rain/make-example.cjs --check
+node tests/check-neon.cjs
 node tests/check-builds.cjs
 ```
 

@@ -17,11 +17,16 @@ Use Node.js 24 and PowerShell 7 from the repository root. No npm install is need
 node studio/export-checks.cjs
 .\build.ps1
 .\build.ps1 -Game starter
+.\build.ps1 -Game neon-rain
+node games/neon-rain/make-example.cjs --check
+node tests/check-neon.cjs
 node tests/check-builds.cjs
 ```
 
 The first check exports and reopens projects with duplicate asset names.
-The last check parses both games and Studio's referenced scripts, verifies
+For Neon Rain, run `node games/neon-rain/make-example.cjs` after changing the
+game's original source or art. Commit the regenerated example with its source.
+The last check parses all three games and Studio's referenced scripts, verifies
 script order, and checks for unfilled HTML placeholders.
 
 - For editor changes, open a project, edit a scene, play it, save and reopen it,

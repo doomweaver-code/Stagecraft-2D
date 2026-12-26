@@ -15,6 +15,20 @@ result in Studio or export a game that runs in a browser.
 
 Open only projects you trust. Playtesting runs generated JavaScript in the browser.
 
+## Explore Neon Rain
+
+[Download the game and Studio example](https://github.com/doomweaver-code/Stagecraft-2D/releases/tag/neon-rain-build-20)
+or open **Game → Open Neon Rain** in Studio. Save your current work first.
+The full Jack Voss mystery includes English and Swedish text, original audio,
+seven background images and fourteen sprite and item images.
+
+![Neon Rain rooms and exits in Studio](docs/neon-rain/world.png)
+
+Double-click **Apartment**, select the terminal, then choose **View original
+handler** to follow the puzzle into JavaScript. The [illustrated mapping guide](games/neon-rain/guide.html)
+opens locally in a browser. It shows which edits the boards control and how
+to export a remix without changing the shipped game.
+
 ## Build the examples
 
 Run these commands in PowerShell 7 from the repository root. The web build
@@ -24,6 +38,7 @@ works without Node.js, Electron, or a separate game installation.
 | --- | --- | --- |
 | The Ledger, a four-scene mystery | `.\build.ps1` | `dist/the-ledger.html` |
 | First Light, a single room and player | `.\build.ps1 -Game starter` | `dist/starter.html` |
+| Neon Rain, the full scripted adventure | `.\build.ps1 -Game neon-rain` | `dist/neon-rain.html` |
 
 You can also open [the starter project](games/starter/starter.pcproj.json)
 in Studio. Use **New project** to give your own game a separate ID and save slots.

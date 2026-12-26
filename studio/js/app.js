@@ -77,7 +77,9 @@ const App={
     toastMsg('Project file downloaded');
   },
   async openFile(){const f=await pickFile('.json,application/json','text');if(!f)return;
-    try{const p=JSON.parse(f.data);if(p.format!=='pcstudio')throw new Error('not a Stagecraft Studio project');this.load(p);toastMsg('Opened '+f.file.name)}catch(e){alert('Could not open: '+e.message)}},
+    try{const p=JSON.parse(f.data);if(p.format!=='pcstudio')throw new Error('not a Stagecraft Studio project');
+      if(p.neonRain&&!confirm('This project includes JavaScript that runs during playtesting. Open only if you trust its source.'))return;
+      this.load(p);toastMsg('Opened '+f.file.name)}catch(e){alert('Could not open: '+e.message)}},
   touch(structural){this.dirty=true;$('#saved').textContent='●';clearTimeout(this._as);this._as=setTimeout(()=>this.autosave(),700);
     if(structural){clearTimeout(this._fl);this._fl=setTimeout(()=>{this.flagList();this.badges()},300)}},
   async autosave(){try{if(P&&P.meta)P.meta.savedAt=Date.now();const snap=JSON.parse(JSON.stringify(P));await IDB.set('project',snap);this.dirty=false;$('#saved').textContent='saved';}catch(e){$('#saved').textContent='⚠ autosave failed'}},
@@ -183,7 +185,10 @@ const App={
   inspect(){const el=this.insp;el.innerHTML='';
     const hideBtn=h('div',{style:{display:'flex',justifyContent:'flex-end',marginBottom:'2px'}},h('button',{class:'mini srail',title:'Collapse right inspector (])',onclick:()=>this.toggleInsp()},'Hide ▶'));
     el.append(hideBtn);
-    if(this.mode==='scene'){const f=Scene.inspector();if(f){el.append(f);return}
+    if(this.mode==='scene'){const f=Scene.inspector();if(f){
+      const hs=Scene.cur()?.o;
+      if(P.neonRain&&hs?.scriptName)el.append(h('button',{class:'btn',onclick:()=>showNeonHandler(Scene.node.data.key,hs.scriptName)},'View original handler · scenes.js'));
+      el.append(f);return}
       const n=Scene.node;el.append(this.nodeHeader(n),h('div',{class:'hint'},'Select a hotspot, or pick a type in the toolbar and drag on the picture.'),this.nodeForm(n));return}
     const s=Graph.sheet;if(!s)return;
     if(Graph.selEdge){const e=s.edges.find(x=>x.id===Graph.selEdge);

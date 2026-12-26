@@ -7,7 +7,7 @@ proposed priorities. They have no fixed dates or assigned maintainers.
 ## What works today
 
 Studio supports scene editing, dialogue graphs, validation, playtesting, and
-folder or ZIP export. The web builder packages First Light and The Ledger.
+folder or ZIP export. The web builder packages First Light, The Ledger and Neon Rain.
 Automated checks cover export round trips, asset naming, script references,
 and build structure. Playing through the games still requires manual testing.
 
@@ -16,7 +16,7 @@ and build structure. Playing through the games still requires manual testing.
 **Goal** — A first-time contributor can reproduce the examples from a clean checkout.
 
 - [x] Include the [MIT License](LICENSE.md) in the repository and source archive.
-- [ ] Confirm redistribution rights for the engine, Studio, and both examples.
+- [ ] Confirm redistribution rights for the engine, Studio, and bundled examples.
 - [ ] Review the public snapshot for private paths, credentials, and game-specific
       material. Publish from the reviewed history and run GitHub Actions.
 - [ ] Test the documented quick start in Chromium and Firefox. Record browser

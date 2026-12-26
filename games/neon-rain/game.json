@@ -1,0 +1,13 @@
+{
+  "title": "Neon Rain — A Jack Voss Mystery",
+  "audio": "audio.js",
+  "scripts": [
+    "assets.js",
+    "characters.js",
+    "strings.js",
+    "items.js",
+    "scenes.js",
+    "screens.js",
+    "game.js"
+  ]
+}

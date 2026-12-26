@@ -21,6 +21,10 @@ function scanProject(){
     for(const hs of sc.data.hotspots||[]){
       cur={label:`${Q.name(sc)} › ${hs.name||'hotspot'}`,nav:{scene:sc.id,hs:hs.id}};
       const auto=`${Q.key(sc)}_${keys[hs.id]}`;
+      if(P.neonRain&&hs.scriptRefs){
+        for(const field of ['gives','uses'])for(const key of hs.scriptRefs[field])bucket(X.items,'item_'+key,field);
+        for(const field of ['reads','writes'])for(const flag of hs.scriptRefs[field])bucket(X.flags,flag,field);
+      }
       cond(hs.show);for(const v of['look','take','use','talk'])resp(hs[v]);
       for(const it of hs.items||[]){bucket(X.items,it.item,'uses');resp(it.resp)}
       if(hs.type==='door'){const e=hs.exit||{};bucket(X.scenes,e.scene,'entries');cond(e.cond);if(e.key){bucket(X.items,e.key,'uses');bucket(X.flags,'unl_'+auto,'auto')}}

@@ -1,4 +1,4 @@
-// Run after building both bundled games. Parse scripts without executing game code.
+// Run after building the bundled games. Parse scripts without executing game code.
 const assert = require('node:assert/strict')
 const fs = require('node:fs')
 const path = require('node:path')
@@ -6,7 +6,7 @@ const { Script } = require('node:vm')
 const root = path.resolve(__dirname, '..')
 const read = file => fs.readFileSync(path.join(root, file), 'utf8')
 
-for (const game of ['the-ledger', 'starter']) {
+for (const game of ['the-ledger', 'starter', 'neon-rain']) {
   const manifest = JSON.parse(read(`games/${game}/game.json`))
   const html = read(`dist/${game}.html`)
   assert(html.includes(`<title>${manifest.title}</title>`), game)
