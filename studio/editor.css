@@ -229,3 +229,6 @@ table.grid{border-collapse:collapse;width:100%;font-size:12px}
 .step .shead select{width:auto}.step .xin{width:70px}.step .sbody select{width:auto;max-width:200px}.step .sbody textarea,.step .sbody input[type=text]{flex:1;min-width:220px}
 .step .sbody .acts{flex:1;min-width:300px}.step .scond .cond{flex:1}.step .grow,.grow{flex:1}
 .tlcols{display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:14px;margin-top:14px;align-items:start}.tltrack .act.r{transform:translateX(-100%)}.page:has(.tl){max-width:1400px}
+#lessonbar{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#102e36;color:#e3fcff;line-height:1.55;border-bottom:1px solid #337880}
+#lessonbar a,#lessonbar b{color:#7bebe1;white-space:nowrap}#lessonbar select{width:min(230px,26vw);flex-shrink:0}#lessonbar div{flex:1}
+@media(max-width:800px){#lessonbar{flex-wrap:wrap}#lessonbar div{order:4;flex-basis:100%}#lessonbar select{flex-grow:1}}

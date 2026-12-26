@@ -18,6 +18,15 @@ const App={
     if($('#insp-open'))$('#insp-open').onclick=()=>this.toggleInsp();
     addEventListener('keydown',e=>this.key(e));
     addEventListener('beforeunload',()=>{if(this.dirty)this.autosave(true)});
+    const lesson=lessons.findIndex(x=>x[0]===new URLSearchParams(location.search).get('lesson'));
+    if(lesson>=0){
+      this.practice=true;
+      if(['neon','bar'].includes(lessons[lesson][3]))await new Promise((ok,fail)=>{
+        const s=document.createElement('script');s.src='../games/neon-rain/example.js';
+        s.onload=ok;s.onerror=fail;document.head.append(s);
+      });
+      startLesson(lesson);addEventListener('resize',()=>this.fitTop());return;
+    }
     let saved=null;try{saved=await IDB.get('project')}catch(e){}
     this.applyLayout();
     this.load(saved&&saved.format==='pcstudio'?saved:buildStarter(),true);
@@ -26,7 +35,7 @@ const App={
   },
   fitTop(){
     const h=this.topMode==='collapsed'?0:($('#top')?.offsetHeight||0);
-    document.documentElement.style.setProperty('--toph',h+'px');
+    document.documentElement.style.setProperty('--toph',(h+(document.getElementById('lessonbar')?.offsetHeight||0))+'px');
   },
   applyLayout(){
     document.body.classList.toggle('top-compact',this.topMode==='compact');
@@ -67,7 +76,7 @@ const App={
   },
   toggleSide(){this.hideSide=!this.hideSide;try{localStorage.setItem('stagecraft.hideSide',this.hideSide?'1':'0')}catch(e){}this.applyLayout()},
   toggleInsp(){this.hideInsp=!this.hideInsp;try{localStorage.setItem('stagecraft.hideInsp',this.hideInsp?'1':'0')}catch(e){}this.applyLayout()},
-  load(p,quiet){if(typeof P!=='undefined'&&P&&P.sheets&&!quiet){try{IDB.set('project_backup',JSON.parse(JSON.stringify(P)))}catch(e){}}P=normalize(p);History.reset();this.cur={};this._seen=new Set();this.mode='graph';this.board='world';this.dirty=false;IMGS.clear();this.show();if(!quiet)this.autosave()},
+  load(p,quiet){if(!this.practice&&typeof P!=='undefined'&&P&&P.sheets&&!quiet){try{IDB.set('project_backup',JSON.parse(JSON.stringify(P)))}catch(e){}}P=normalize(p);History.reset();this.cur={};this._seen=new Set();this.mode='graph';this.board='world';this.dirty=false;IMGS.clear();this.show();if(!quiet)this.autosave()},
   newProject(){if(!confirm('Start a new one-room adventure? (Save the current one first if you need it.)'))return;const title=prompt('Game title','My Adventure')?.trim();if(title)this.load(buildStarter(title))},
   loadSample(which){if(!confirm('Replace the current project with the sample?'))return;this.load(which==='manor'?buildManorSample():buildSample())},
   async saveFile(){
@@ -82,7 +91,7 @@ const App={
       this.load(p);toastMsg('Opened '+f.file.name)}catch(e){alert('Could not open: '+e.message)}},
   touch(structural){this.dirty=true;$('#saved').textContent='●';clearTimeout(this._as);this._as=setTimeout(()=>this.autosave(),700);
     if(structural){clearTimeout(this._fl);this._fl=setTimeout(()=>{this.flagList();this.badges()},300)}},
-  async autosave(){try{if(P&&P.meta)P.meta.savedAt=Date.now();const snap=JSON.parse(JSON.stringify(P));await IDB.set('project',snap);this.dirty=false;$('#saved').textContent='saved';}catch(e){$('#saved').textContent='⚠ autosave failed'}},
+  async autosave(){if(this.practice)return;try{if(P&&P.meta)P.meta.savedAt=Date.now();const snap=JSON.parse(JSON.stringify(P));await IDB.set('project',snap);this.dirty=false;$('#saved').textContent='saved';}catch(e){$('#saved').textContent='⚠ autosave failed'}},
   flagList(){const dl=$('#dl-flags');dl.innerHTML='';for(const k of new Set([...Object.keys(scanProject().flags),...Object.keys(P.flags)]))dl.append(h('option',{value:k}))},
   badges(){const p=validate(),n=p.filter(x=>x.sev!=='info').length,b=$('[data-tab="problems"] .badge');if(b){b.textContent=n||'';b.className='badge'+(p.some(x=>x.sev==='error')?' err':'')}},
   afterRestore(){IMGS.size>200&&IMGS.clear();if(this.mode==='scene'&&!Q.node(this.sceneId))this.mode='graph';this.show();this.touch(true)},

@@ -17,7 +17,7 @@ function collectStrings(){
   for(const n of Q.all('item')){const nav={sheet:Q.sheetOf(n.id).id,node:n.id};add(n.data.name,'Item',nav);add(n.data.look,'Item › '+n.data.name,nav)}
   for(const n of Q.all('character')){const nav={sheet:Q.sheetOf(n.id).id,node:n.id};add(n.data.name,'Character',nav);for(const t of n.data.traits||[])add(t,'Trait › '+n.data.name,nav);for(const p of n.data.perks||[]){add(p.name,'Perk › '+n.data.name,nav);add(p.desc,'Perk › '+n.data.name,nav)}for(const s of n.data.secrets||[])add(s.n,'Secret › '+n.data.name,nav);const ag=n.data.agenda;
     if(ag&&ag.on){const w=n.data.name+' › agenda',nav={board:'timeline'};add(ag.look,w,nav);for(const s of ag.steps){add(s.text,w,nav);add(s.note,w,nav);dies(s.acts,w,nav)}}}
-  for(const sh of(P.boards.cast||[]))for(const e of sh.edges||[])if(e.data&&e.data.label)add(e.data.label,'Cast relation',{sheet:sh.id});
+  for(const sh of Q.sheets('cast'))for(const e of sh.edges||[])if(e.data&&e.data.label)add(e.data.label,'Cast relation',{sheet:sh.id});
   for(const a of P.meta.clock.acts||[])add(a.n,'Clock › act',{board:'timeline'});
   const CS=P.meta.case;if(CS&&CS.on){const nav={board:'case'};for(const m of CS.motives){add(m.n,'Case › motive',nav);add(m.name,'Case › clue',nav);add(m.look,'Case › clue',nav)}
     for(const w of CS.means){add(w.n,'Case › means',nav);add(w.name,'Case › means',nav);add(w.look,'Case › means',nav)}for(const s of CS.stories){add(s.n,'Case › story',nav);add(s.sub,'Case › story',nav);add(s.tag,'Case › story',nav)}}
