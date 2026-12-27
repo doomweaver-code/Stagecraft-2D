@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio field guide · Stagecraft 2D</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1014;color:#edf2ed;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1360px,93%);margin:auto;padding-bottom:5rem}header,nav,.controls,.foot,section{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid #293639}nav a{font-size:.9rem}a{color:#a6eee0;text-underline-offset:4px}small,.tag{font-size:.73rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#92e9d4}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.04em;margin:.2em 0}h1{font-size:clamp(2.4rem,5vw,4.7rem)}h2{font-size:clamp(2rem,4vw,3rem)}
+section{padding:28px 0 18px}p{color:#b4c3c6;max-width:62ch;margin:.5em 0}section p{max-width:47ch}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 285px;border:1px solid #344348;border-radius:14px;overflow:hidden;background:#101b20}
+svg{display:block;width:100%}figure{margin:0;align-self:center}aside{padding:18px 22px;background:#172328;display:flex;flex-direction:column;gap:9px}
+aside label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}aside label span{margin-left:auto;color:#a8bbbf;font-variant-numeric:tabular-nums}
+input{accent-color:var(--ink,#80e9c9)}input[type=checkbox]{width:17px;height:17px}input[type=range]{width:100%;margin:0}
+hr{width:100%;border:0;border-bottom:1px solid #39494c;margin:4px 0}.controls{justify-content:flex-start;padding:12px 18px;background:#121d21;gap:8px}
+button,.primary{font:600 .85rem system-ui;cursor:pointer;padding:9px 13px;background:#203036;color:#eff9f7;border:1px solid #425259;border-radius:6px}
+button:hover,a:hover{color:white;border-color:#94e5d6}.primary{background:#9df2d9;color:#09241e;text-decoration:none;text-align:center;border:0;margin-top:auto}.primary:hover{background:#c2f9e9;color:#09241e}
+output{font-size:.87rem;color:#f7d197}.foot{font-size:.88rem;margin:14px 0 12px;color:#aabbbe}
+#topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+#topics a{display:flex;flex-direction:column;text-decoration:none;background:#131f24;border:1px solid #2b3b40;border-radius:10px;padding:19px;gap:8px}
+#topics a:hover{background:#1b3035;border-color:#83b9b1}#topics b{color:#fff;font-size:1.14rem}#topics p{font-size:.9rem;flex-grow:1;margin:0}#topics span{font-size:.8rem;color:#b1d6d1}
+#topics small{display:flex;justify-content:space-between}#topics small i{font-style:normal;color:#81989c}
+@media(max-width:900px){.stage{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}aside hr,aside small,aside a,aside input[type=range],output{grid-column:1/-1}}
+</style>
+<main><header><strong>STAGECRAFT &nbsp; / &nbsp; 2D</strong><nav><a href="showcase.html">North Lake Jetty</a><a href="#lessons">20 lessons</a><a href="guide.html#sprites">Sprite tutorial</a><a href="../games/neon-rain/guide.html">Neon Rain</a><a href="index.html">Open Studio ↗</a></nav></header>
+<section><div><small>Neon Rain &nbsp; / &nbsp; Scene study</small><h1>Mech Lotus</h1></div><p>One painting, three jobs. Trace where a character can walk, what stops them and what hides them. Switch on a layer or move the figure through the counter.</p></section>
+<div class="stage">
+<figure><svg id="stage" viewBox="0 0 960 480" role="img" aria-label="Mech Lotus with editable floor, collision, depth and interaction overlays">
+<image href="../games/neon-rain/assets/bg/bar.jpg" width="960" height="480" preserveAspectRatio="none"/>
+<defs><clipPath id="cover"></clipPath></defs>
+<svg id="actor" viewBox="0 0 138 236"><image href="../games/neon-rain/assets/sprites/jack.webp" width="2346" height="236"/></svg>
+<image id="front" href="../games/neon-rain/assets/bg/bar.jpg" width="960" height="480" preserveAspectRatio="none" clip-path="url(#cover)"/>
+<g id="drawing" stroke-linejoin="round"></g>
+</svg>
+<div class="controls"><button id="clear">Painting</button><button id="path">Walk area</button><button id="depth">Depth test</button><button id="all">All vectors</button></div>
+</figure>
+<aside><small>Vector overlays</small><div id="options" style="display:contents"></div>
+<hr><small>Depth test · counter</small>
+<label><input type="checkbox" id="occlusion" checked>Apply foreground masks</label>
+<label for="feet">Move the figure</label><input id="feet" type="range" min="331" max="465" value="359">
+<output id="result"></output>
+<a class="primary" href="index.html?lesson=layers&study=bar">Edit these shapes →</a>
+</aside></div>
+<div class="foot"><span>960 × 480 scene units · Drag the slider past y = 375. This cutaway ignores collision to show how the mask works.</span><a href="guide.html">Save and export a project →</a></div>
+<section id="lessons"><div><small>14 boards · 4 examples</small><h2>Explore the editor</h2></div><p>Each lesson opens a fresh practice project in Studio. Your normal autosave stays separate. Use Save before leaving a lesson to keep your changes.</p></section>
+<div id="topics"></div></main>
+<script src="js/bar-study.js"></script><script src="js/tour.js"></script>
+<script>
+const room=barShapes();
+const groups=[
+ ['Floor','#69efaa',room.walk.filter(a=>a.t==='floor')],
+ ['Collision','#ff9d59',room.walk.filter(a=>a.t==='block')],
+ ...['Stools and table','Jukebox','Counter'].map((name,i)=>['L'+(i+1)+' · '+name,['#f7a4da','#b7abff','#78d7ff'][i],room.walk.filter(a=>a.t==='mask'&&a.layer===i+1)]),
+ ['Hotspots','#ffe081',room.hotspots.map(h=>{const [x,y,w,b]=h.r;return {p:[x,y,x+w,y,x+w,y+b,x,y+b],name:h.name}})]
+];
+const find=id=>document.getElementById(id);
+function svg(tag,attrs,parent){
+ const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+ parent.append(e);return e;
+}
+const checks=groups.map(([label,color,areas])=>{
+ const row=document.createElement('label'),input=document.createElement('input'),count=document.createElement('span');
+ input.type='checkbox';input.onchange=draw;row.style.setProperty('--ink',color);row.style.color=color;
+ count.textContent=areas.length;row.append(input,label,count);find('options').append(row);return input;
+});
+function draw(){
+ const y=+find('feet').value,scale=.65+(y-331)/270;
+ const actor=find('actor');
+ actor.setAttribute('x',530-69*scale);actor.setAttribute('y',y-232*scale);actor.setAttribute('width',138*scale);actor.setAttribute('height',236*scale);
+ const cover=find('cover'),drawing=find('drawing');cover.replaceChildren();drawing.replaceChildren();
+ const enabled=find('occlusion').checked;
+ for(const a of room.walk)if(a.t==='mask'&&enabled&&y<a.base)svg('polygon',{points:a.p.join(' ')},cover);
+ find('front').style.display=cover.childElementCount?'':'none';
+ find('result').textContent='Feet y = '+y+' · '+(!enabled?'Masks off':y<375?'Behind the counter':'In front of the counter');
+ groups.forEach(([,color,areas],i)=>{
+  if(!checks[i].checked)return;
+  for(const a of areas){
+   const poly=svg('polygon',{points:a.p.join(' '),fill:color,'fill-opacity':.14,stroke:color,'stroke-width':2},drawing);
+   svg('title',{},poly).textContent=a.name;
+   for(let j=0;j<a.p.length;j+=2)svg('circle',{cx:a.p[j],cy:a.p[j+1],r:2.6,fill:color},drawing);
+  }
+ });
+}
+function preset(indices){checks.forEach((c,i)=>c.checked=indices.includes(i));find('actor').style.display=indices===bare?'none':'';draw()}
+const bare=[];
+find('clear').onclick=()=>preset(bare);find('path').onclick=()=>preset([0,1]);find('all').onclick=()=>preset([0,1,2,3,4,5]);
+find('depth').onclick=()=>{find('occlusion').checked=true;find('feet').value=359;preset([])};
+find('feet').oninput=find('occlusion').onchange=()=>{find('actor').style.display='';draw()};
+preset([0,1,4]);
+lessons.forEach(([id,board,title,sample,tip],i)=>{
+ const link=document.createElement('a');link.href='index.html?lesson='+id+(id==='layers'?'&study=bar':'');
+ const label=document.createElement('small'),num=document.createElement('i'),heading=document.createElement('b'),body=document.createElement('p'),source=document.createElement('span');
+ label.textContent=board;num.textContent=String(i+1).padStart(2,'0');label.append(num);heading.textContent=title;body.textContent=tip;
+ source.textContent=({bar:'Mech Lotus',harbour:'The Ledger',manor:'Ashcombe Manor',neon:'Neon Rain'})[sample]+'   →';
+ link.append(label,heading,body,source);find('topics').append(link);
+});
+</script></html>

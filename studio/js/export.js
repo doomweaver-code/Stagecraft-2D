@@ -390,7 +390,7 @@ function pcChar(k,x,y,face,s,h,st){st={moving:false,talking:false,dir:'side',mod
     if(A&&A.ready){const im=A.img,cw=o.cw||im.naturalWidth,ch=o.ch||im.naturalHeight,
       rows=Math.max(1,Math.ceil((o.n||1)/(o.cols||1))),srY=im.naturalHeight&&ch?im.naturalHeight/(rows*ch):1,
       cols=rows===1&&im.naturalWidth&&cw&&srY?Math.max(1,Math.round(im.naturalWidth/(cw*srY))):(o.cols||1),
-      fr=pcFrame(o,rows===1?cols:o.n),k2=hh/ch,srX=im.naturalWidth&&cols&&cw?im.naturalWidth/(cols*cw):1;
+      fr=pcFrame(o,rows===1?Math.min(o.n||cols,cols):o.n),k2=hh/ch,srX=im.naturalWidth&&cols&&cw?im.naturalWidth/(cols*cw):1;
       ctx.save();ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.translate(X,Y);ctx.scale(f*k2,k2);ctx.drawImage(im,(fr%cols)*cw*srX,Math.floor(fr/cols)*ch*srY,cw*srX,ch*srY,-(o.ax??cw/2),-(o.ay??ch),cw,ch);ctx.restore()}
     else pcDummy(X,Y,hh,C.c,face,st);
     if(wet){if(st.mode==='dive'){ctx.globalCompositeOperation='source-atop';ctx.fillStyle='rgba(40,120,210,.55)';ctx.fillRect(X-260,0,520,Y)}ctx.restore()}},wet?0:s.refl);

@@ -9,6 +9,7 @@ three example games, and an optional Electron launcher. Keep shared behavior in
 | Path | Where to work |
 | --- | --- |
 | `README.md`, `CONTRIBUTING.md` | Getting started, project boundaries, and contribution checks |
+| `studio/showcase.html`, `studio/js/tour.js` | Interactive vector layer demo and 20 practice lessons. Keep practice sessions isolated from normal autosaves |
 | `studio/guide.html` | Editor walkthrough, interactive sprite reference, and export checklist |
 | `ROADMAP.md` | Proposed milestones and acceptance criteria. Mark items complete only after verification |
 | `LICENSE.md` | MIT terms and copyright notice to retain in distributions |
