@@ -21,8 +21,8 @@ const App={
     const lesson=lessons.findIndex(x=>x[0]===new URLSearchParams(location.search).get('lesson'));
     if(lesson>=0){
       this.practice=true;
-      if(['neon','bar'].includes(lessons[lesson][3]))await new Promise((ok,fail)=>{
-        const s=document.createElement('script');s.src='../games/neon-rain/example.js';
+      if(['neon','bar','jetty'].includes(lessons[lesson][3]))await new Promise((ok,fail)=>{
+        const s=document.createElement('script');s.src=lessons[lesson][3]==='jetty'?'js/jetty.js':'../games/neon-rain/example.js';
         s.onload=ok;s.onerror=fail;document.head.append(s);
       });
       startLesson(lesson);addEventListener('resize',()=>this.fitTop());return;

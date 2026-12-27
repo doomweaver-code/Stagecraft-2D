@@ -20,78 +20,102 @@ output{font-size:.87rem;color:#f7d197}.foot{font-size:.88rem;margin:14px 0 12px;
 #topics a:hover{background:#1b3035;border-color:#83b9b1}#topics b{color:#fff;font-size:1.14rem}#topics p{font-size:.9rem;flex-grow:1;margin:0}#topics span{font-size:.8rem;color:#b1d6d1}
 #topics small{display:flex;justify-content:space-between}#topics small i{font-style:normal;color:#81989c}
 @media(max-width:900px){.stage{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr}aside hr,aside small,aside a,aside input[type=range],output{grid-column:1/-1}}
+
+aside{gap:5px;padding:13px 18px}aside label{font-size:13px}aside button{background:none;border:0;padding:0;text-align:left;color:inherit;font-weight:500;flex:1}
+aside button:hover{text-decoration:underline}aside label span{font-size:12px}
+#target{width:100%;padding:6px;border:1px solid #53696e;border-radius:4px;background:#102026;color:white}
+#result{font-size:.8rem}#options input{margin:2px 0}
 </style>
-<main><header><strong>STAGECRAFT &nbsp; / &nbsp; 2D</strong><nav><a href="#lessons">20 lessons</a><a href="guide.html#sprites">Sprite tutorial</a><a href="../games/neon-rain/guide.html">Neon Rain</a><a href="index.html">Open Studio ↗</a></nav></header>
-<section><div><small>Neon Rain &nbsp; / &nbsp; Scene study</small><h1>Mech Lotus</h1></div><p>One painting, three jobs. Trace where a character can walk, what stops them and what hides them. Switch on a layer or move the figure through the counter.</p></section>
+<main><header><strong>STAGECRAFT &nbsp; / &nbsp; 2D</strong><nav><a href="mech-lotus.html">Mech Lotus</a><a href="#lessons">20 lessons</a><a href="guide.html#sprites">Sprite tutorial</a><a href="../games/neon-rain/guide.html">Neon Rain</a><a href="index.html">Open Studio ↗</a></nav></header>
+<section><div><small>Ashworth Estate &nbsp; / &nbsp; Scene study</small><h1>North Lake Jetty</h1></div><p>Explore the boathouse exterior. The rowboat and mooring posts use 18 masks across six depth layers. Select a layer name to isolate it, or tick several to compare.</p></section>
 <div class="stage">
-<figure><svg id="stage" viewBox="0 0 960 480" role="img" aria-label="Mech Lotus with editable floor, collision, depth and interaction overlays">
-<image href="../games/neon-rain/assets/bg/bar.jpg" width="960" height="480" preserveAspectRatio="none"/>
+<figure><svg id="stage" viewBox="0 0 960 480" role="img" aria-label="North Lake Jetty and Boathouse with editable floor, collision, depth and interaction overlays">
+<image  width="960" height="480" preserveAspectRatio="none"/>
 <defs><clipPath id="cover"></clipPath></defs>
 <svg id="actor" viewBox="0 0 138 236"><image href="../games/neon-rain/assets/sprites/jack.webp" width="2346" height="236"/></svg>
-<image id="front" href="../games/neon-rain/assets/bg/bar.jpg" width="960" height="480" preserveAspectRatio="none" clip-path="url(#cover)"/>
+<image id="front"  width="960" height="480" preserveAspectRatio="none" clip-path="url(#cover)"/>
 <g id="drawing" stroke-linejoin="round"></g>
 </svg>
-<div class="controls"><button id="clear">Painting</button><button id="path">Walk area</button><button id="depth">Depth test</button><button id="all">All vectors</button></div>
+<div class="controls"><button id="clear">Painting</button><button id="path">Terrain</button><button id="masks">Six mask layers</button><button id="depth">Depth test</button><button id="all">All vectors</button></div>
 </figure>
 <aside><small>Vector overlays</small><div id="options" style="display:contents"></div>
-<hr><small>Depth test · counter</small>
-<label><input type="checkbox" id="occlusion" checked>Apply foreground masks</label>
-<label for="feet">Move the figure</label><input id="feet" type="range" min="331" max="465" value="359">
+<hr><small>Depth test</small>
+<select id="target" aria-label="Object to test"></select><label><input type="checkbox" id="occlusion" checked>Apply foreground masks</label>
+<label for="feet">Move the figure</label><input id="feet" type="range" min="230" max="465" value="338">
 <output id="result"></output>
 <a class="primary" href="index.html?lesson=layers">Edit these shapes →</a>
 </aside></div>
-<div class="foot"><span>960 × 480 scene units · Drag the slider past y = 375. This cutaway ignores collision to show how the mask works.</span><a href="guide.html">Save and export a project →</a></div>
+<div class="foot"><span>960 × 480 scene units · The slider ignores collisions. In Play, the floor, water and solid footprints determine where Jack can walk.</span><a id="download" download="North-Lake-Jetty.pcproj.json">Save editable room ↓</a></div>
 <section id="lessons"><div><small>14 boards · 4 examples</small><h2>Explore the editor</h2></div><p>Each lesson opens a fresh practice project in Studio. Your normal autosave stays separate. Use Save before leaving a lesson to keep your changes.</p></section>
 <div id="topics"></div></main>
-<script src="js/bar-study.js"></script><script src="js/tour.js"></script>
+<script src="js/jetty.js"></script><script src="js/tour.js"></script>
 <script>
-const room=barShapes();
-const groups=[
- ['Floor','#69efaa',room.walk.filter(a=>a.t==='floor')],
- ['Collision','#ff9d59',room.walk.filter(a=>a.t==='block')],
- ...['Stools and table','Jukebox','Counter'].map((name,i)=>['L'+(i+1)+' · '+name,['#f7a4da','#b7abff','#78d7ff'][i],room.walk.filter(a=>a.t==='mask'&&a.layer===i+1)]),
- ['Hotspots','#ffe081',room.hotspots.map(h=>{const [x,y,w,b]=h.r;return {p:[x,y,x+w,y,x+w,y+b,x,y+b],name:h.name}})]
-];
+document.querySelectorAll('#stage > image').forEach(im=>im.setAttribute('href',jettyStudy.assets.jetty.data));
+document.getElementById('download').href=URL.createObjectURL(new Blob([JSON.stringify(jettyStudy)],{type:'application/json'}));
+const room=jettyStudy.sheets[0].nodes[0].data;
+
 const find=id=>document.getElementById(id);
+const masks=room.walk.filter(a=>a.t==='mask').sort((a,b)=>a.layer-b.layer);
+const base=a=>a.base===''||a.base==null?Math.max(...a.p.filter((v,i)=>i%2)):Number(a.base);
+const xs=a=>a.p.filter((v,i)=>i%2===0);
+const names=['Front posts','Pier posts','Boat & post','Middle posts','Box & posts','Distant posts'];
+const colors=['#ff98db','#c0a3ff','#81eaff','#66e4be','#ffe27c','#ff9761'];
+const groups=names.map((n,i)=>['L'+(i+1)+' · '+n,colors[i],masks.filter(a=>+a.layer===i+1)]);
+for(const [type,label,color] of [['floor','Walkable jetty','#85f995'],['water','Shallow water','#4cbaff'],['deep','Deep water','#848dff'],['block','Collision','#ffa05d']]){
+ groups.push([label,color,room.walk.filter(a=>a.t===type)]);
+}
+groups.push(['Hotspots','#ffe081',room.hotspots.map(h=>{const [x,y,w,b]=h.r;return {p:h.p||[x,y,x+w,y,x+w,y+b,x,y+b],name:h.name}})]);
 function svg(tag,attrs,parent){
  const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
  for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
  parent.append(e);return e;
 }
-const checks=groups.map(([label,color,areas])=>{
- const row=document.createElement('label'),input=document.createElement('input'),count=document.createElement('span');
- input.type='checkbox';input.onchange=draw;row.style.setProperty('--ink',color);row.style.color=color;
- count.textContent=areas.length;row.append(input,label,count);find('options').append(row);return input;
+const checks=groups.map(([label,color,areas],i)=>{
+ const row=document.createElement('label'),input=document.createElement('input'),count=document.createElement('span'),solo=document.createElement('button');
+ input.type='checkbox';input.setAttribute('aria-label',label);input.onchange=draw;row.style.setProperty('--ink',color);row.style.color=color;
+ solo.textContent=label;solo.title='Isolate '+label;
+ solo.onclick=e=>{e.preventDefault();preset([i]);if(i<6)focusMask(areas[0])};
+ count.textContent=areas.length;row.append(input,solo,count);find('options').append(row);return input;
 });
+const target=find('target'),feet=find('feet'),front=find('front'),actor=find('actor');
+masks.forEach((m,i)=>target.add(new Option('L'+m.layer+' · '+m.name,i)));
+function focusMask(m){
+ target.value=masks.indexOf(m);feet.value=base(m)-30;actor.style.display='';draw();
+}
 function draw(){
- const y=+find('feet').value,scale=.65+(y-331)/270;
- const actor=find('actor');
- actor.setAttribute('x',530-69*scale);actor.setAttribute('y',y-232*scale);actor.setAttribute('width',138*scale);actor.setAttribute('height',236*scale);
+ const m=masks[target.value],y=+feet.value,x=(Math.min(...xs(m))+Math.max(...xs(m)))/2;
+ const scale=(.55+.85*(y-245)/235)*155/236;
+ actor.setAttribute('x',x-69*scale);actor.setAttribute('y',y-232*scale);actor.setAttribute('width',138*scale);actor.setAttribute('height',236*scale);
  const cover=find('cover'),drawing=find('drawing');cover.replaceChildren();drawing.replaceChildren();
  const enabled=find('occlusion').checked;
- for(const a of room.walk)if(a.t==='mask'&&enabled&&y<a.base)svg('polygon',{points:a.p.join(' ')},cover);
- find('front').style.display=cover.childElementCount?'':'none';
- find('result').textContent='Feet y = '+y+' · '+(!enabled?'Masks off':y<375?'Behind the counter':'In front of the counter');
+ for(const a of masks)if(enabled&&y<base(a))svg('polygon',{points:a.p.join(' ')},cover);
+ front.style.display=cover.childElementCount?'':'none';
+ find('result').textContent='Feet '+y+' · Base '+base(m)+' · '+(!enabled?'Masks off':y<base(m)?'Behind':'In front');
  groups.forEach(([,color,areas],i)=>{
   if(!checks[i].checked)return;
   for(const a of areas){
-   const poly=svg('polygon',{points:a.p.join(' '),fill:color,'fill-opacity':.14,stroke:color,'stroke-width':2},drawing);
+   const poly=svg('polygon',{points:a.p.join(' '),fill:color,'fill-opacity':.18,stroke:color,'stroke-width':1.6},drawing);
    svg('title',{},poly).textContent=a.name;
-   for(let j=0;j<a.p.length;j+=2)svg('circle',{cx:a.p[j],cy:a.p[j+1],r:2.6,fill:color},drawing);
+   if(i<6) {poly.style.cursor='pointer';poly.onclick=()=>focusMask(a)}
+   for(let j=0;j<a.p.length;j+=2)svg('circle',{cx:a.p[j],cy:a.p[j+1],r:1.55,fill:color,'pointer-events':'none'},drawing);
   }
  });
 }
-function preset(indices){checks.forEach((c,i)=>c.checked=indices.includes(i));find('actor').style.display=indices===bare?'none':'';draw()}
-const bare=[];
-find('clear').onclick=()=>preset(bare);find('path').onclick=()=>preset([0,1]);find('all').onclick=()=>preset([0,1,2,3,4,5]);
-find('depth').onclick=()=>{find('occlusion').checked=true;find('feet').value=359;preset([])};
-find('feet').oninput=find('occlusion').onchange=()=>{find('actor').style.display='';draw()};
-preset([0,1,4]);
+function preset(indices){checks.forEach((c,i)=>c.checked=indices.includes(i));actor.style.display=indices===bare?'none':'';draw()}
+const bare=[],levels=[0,1,2,3,4,5];
+find('clear').onclick=()=>preset(bare);
+find('path').onclick=()=>preset([6,7,8,9]);
+find('all').onclick=()=>preset(groups.map((_,i)=>i));
+find('masks').onclick=()=>preset(levels);
+find('depth').onclick=()=>{find('occlusion').checked=true;focusMask(masks[target.value]);preset([])};
+feet.oninput=find('occlusion').onchange=()=>{actor.style.display='';draw()};
+target.onchange=()=>{focusMask(masks[target.value]);preset([+masks[target.value].layer-1])};
+focusMask(masks.find(a=>a.name==='Boat'));preset(levels);
 lessons.forEach(([id,board,title,sample,tip],i)=>{
  const link=document.createElement('a');link.href='index.html?lesson='+id;
  const label=document.createElement('small'),num=document.createElement('i'),heading=document.createElement('b'),body=document.createElement('p'),source=document.createElement('span');
  label.textContent=board;num.textContent=String(i+1).padStart(2,'0');label.append(num);heading.textContent=title;body.textContent=tip;
- source.textContent=({bar:'Mech Lotus',harbour:'The Ledger',manor:'Ashcombe Manor',neon:'Neon Rain'})[sample]+'   →';
+ source.textContent=({jetty:'North Lake Jetty',harbour:'The Ledger',manor:'Ashcombe Manor',neon:'Neon Rain'})[sample]+'   →';
  link.append(label,heading,body,source);find('topics').append(link);
 });
 </script></html>

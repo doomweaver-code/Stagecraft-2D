@@ -1,7 +1,10 @@
 'use strict';
 // Each entry opens the actual editor with an isolated, editable example.
+const barLesson=new URLSearchParams(location.search).get('study')==='bar';
 const lessons=[
- ['layers','Scene editor','Vector layers','bar','Use Masks only, then Shift-click L1 to isolate the stools. Drag a corner, then undo. Select Collision only to compare the footprint.'],
+ barLesson?
+ ['layers','Scene editor','Vector layers','bar','Use Masks only, then Shift-click L1 to isolate the stools. Drag a corner, then undo. Select Collision only to compare the footprint.']:
+ ['layers','Scene editor','Vector layers','jetty','Shift-click L3 to isolate the boat and post. Select the boat to edit its outline. Compare Collision only and then try Play.'],
  ['walk','Scene editor','Terrain and camera','harbour','Inspect the wide camera, stairs, canal, deep water, fire escape ladder, manhole and delivery lane. Select a polygon to inspect its conditions and hazards.'],
  ['props','Scene editor','Interactive objects','harbour','Select Bins for conditional container contents. Compare Duct tape, the live cable and the exit to see pickup, action and door settings.'],
  ['game','Game','Project settings','harbour','Explore the start scene, theme, assets, shortcuts, cinematics and deduction settings. Save downloads a project. Export creates game files. Use a new folder for experiments.'],
@@ -24,7 +27,7 @@ const lessons=[
 ];
 function startLesson(i){
  const [id,board,title,sample,tip]=lessons[i];
- const p=sample==='bar'?buildBarStudy():sample==='neon'?clone(window.neonRainExample):sample==='manor'?buildManorSample():buildSample();
+ const p=sample==='jetty'?clone(window.jettyStudy):sample==='bar'?buildBarStudy():sample==='neon'?clone(window.neonRainExample):sample==='manor'?buildManorSample():buildSample();
  p.meta.id='tour_'+id;
  if(id==='problems')p.sheets.find(s=>s.board==='world').nodes.flatMap(n=>n.data.hotspots||[]).find(x=>x.type==='pickup').pick.item='';
  App.topMode='full';App.hideSide=App.hideInsp=false;
@@ -37,9 +40,9 @@ function startLesson(i){
  document.body.prepend(bar);
  App.load(p,true);document.getElementById('saved').textContent='Practice';
  if(['layers','walk','props'].includes(id)){
-   const sc=Q.all('scene').find(s=>s.data.key===({layers:'bar',walk:'harbour',props:'street'})[id]);
+   const sc=Q.all('scene').find(s=>s.data.key===({layers:sample,walk:'harbour',props:'street'})[id]);
    Scene.showLayers=true;Scene.showMasks=true;Scene.showList=false;Scene.showTools=id!=='layers';Scene.hideHead=false;App.openScene(sc.id);
-   if(id==='layers')Scene.select(sc.data.walk.find(a=>a.t==='mask').id,'a');
+   if(id==='layers'){for(const k of HS_TYPES)Scene.vis['h:'+k.t]=false;for(const k of AREA_TYPES)Scene.vis['a:'+k.t]=k.t==='mask';Scene.render()}
    if(id==='props')Scene.select(sc.data.hotspots.find(a=>a.name==='Bins').id);
  }else if(id==='cinema'||id==='dialogue'){
    App.openSheet(Q.sheets('dialogue').find(s=>s.name===(id==='cinema'?'Opening':'Talk to Mona')).id);

@@ -16,7 +16,7 @@ The pack uses the current engine for all three examples.
 ## Take the interactive tour
 
 Open [the showcase](studio/showcase.html) from your extracted copy or choose
-**Tour** in Studio. Move the depth slider, toggle vector overlays, then choose
+**Tour** in Studio. The MIT-licensed North Lake Jetty study contains the Ashworth exterior only. Explore 18 masks across six layers, or switch to [Mech Lotus](studio/mech-lotus.html). Move the depth slider, toggle vector overlays, then choose
 **Edit these shapes**. The 20 lessons cover every editor board. They start
 with fresh practice copies, so use Save before switching lessons.
 
